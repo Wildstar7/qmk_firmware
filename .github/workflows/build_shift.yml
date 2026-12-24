@@ -5,11 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     container: ghcr.io/qmk/qmk_cli
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           submodules: recursive
-      - run: qmk compile -kb drop/shift/v1 -km green_red
-      - uses: actions/upload-artifact@v4
+      - name: Set QMK Home & Compile
+        run: |
+          qmk config user.qmk_home="$GITHUB_WORKSPACE"
+          qmk list-keyboards | grep -i shift
+          qmk compile -kb drop/shift -km green_red
+      - uses: actions/upload-artifact@v5
         with:
           name: shift-firmware
           path: "*.bin"
