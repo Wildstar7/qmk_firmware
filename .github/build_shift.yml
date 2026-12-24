@@ -1,0 +1,15 @@
+name: Build Shift Firmware
+on: [push, workflow_dispatch]
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - run: qmk compile -kb drop/shift -km green_red
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shift-firmware
+          path: "*.bin"
